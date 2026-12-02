@@ -1,0 +1,216 @@
+:root {
+  --blanco: #ffffff;
+  --rosa-1: #fff0f5;   /* casi blanco */
+  --rosa-2: #fde2ec;   /* rosa muy suave */
+  --rosa-3: #f9c9da;   /* rosa pastel */
+  --rosa-4: #f4a8c3;   /* rosa pastel más fuerte */
+  --texto: #8a5a6e;    /* rosa grisáceo para que se lea bien */
+  --titulo: #e58aab;
+  --hoja: #a8d5ba;     /* verde menta pastel */
+  --sol: #fbe3a1;      /* amarillo pastel */
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  /* de blanco arriba a rosa abajo */
+  background: linear-gradient(180deg, var(--blanco) 0%, var(--rosa-1) 35%, var(--rosa-2) 70%, var(--rosa-3) 100%);
+  background-attachment: fixed;
+  color: var(--texto);
+  font-family: 'Nunito', Arial, sans-serif;
+  text-align: center;
+}
+
+/* ---------- PORTADA ---------- */
+.portada {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px;
+  box-sizing: border-box;
+  /* círculo de luz blanca que se difumina a rosa */
+  background: radial-gradient(circle at 50% 35%, var(--blanco) 0%, var(--rosa-1) 35%, var(--rosa-3) 100%);
+}
+
+.marco {
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  border: 8px solid var(--blanco);
+  box-shadow: 0 0 0 6px var(--rosa-3), 0 0 0 14px var(--rosa-2), 0 12px 30px rgba(229, 138, 171, .35);
+  overflow: hidden;
+  background: var(--rosa-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 90px;
+  margin: 22px 0;
+}
+
+.marco img { width: 100%; height: 100%; object-fit: cover; }
+
+.letras {
+  font-family: 'Pacifico', cursive;
+  font-size: 44px;
+  line-height: 1.15;
+  margin: 0;
+  text-shadow: 0 2px 0 var(--blanco);
+}
+
+.letras-chicas { font-size: 34px; }
+
+.letras span {
+  display: inline-block;
+  animation: salto 2.4s ease-in-out infinite;
+}
+
+@keyframes salto {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ---------- DATOS ---------- */
+.wrap {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 18px 40px;
+}
+
+.flores { font-size: 34px; letter-spacing: 6px; }
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  color: var(--titulo);
+  font-size: 40px;
+  margin: 8px 0 0;
+  font-weight: 400;
+}
+
+.tres {
+  font-family: 'Pacifico', cursive;
+  font-size: 120px;
+  line-height: 1;
+  margin: 0;
+  /* número con degradado de amarillo pastel a rosa */
+  background: linear-gradient(180deg, var(--sol), var(--rosa-4));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(2px 3px 0 var(--blanco));
+}
+
+.sub { font-size: 20px; margin: 4px 0 20px; }
+
+.card {
+  /* tarjeta blanca que se difumina a rosa */
+  background: linear-gradient(180deg, var(--blanco) 0%, var(--rosa-1) 100%);
+  border: 2px solid var(--rosa-2);
+  border-radius: 24px;
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: 0 8px 20px rgba(244, 168, 195, .25);
+}
+
+.card h2 {
+  font-family: 'Pacifico', cursive;
+  color: var(--titulo);
+  font-weight: 400;
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.dato { font-size: 19px; margin: 4px 0; }
+
+.btn {
+  display: inline-block;
+  margin-top: 12px;
+  background: linear-gradient(90deg, var(--rosa-3), var(--rosa-4));
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 999px;
+  box-shadow: 0 6px 14px rgba(244, 168, 195, .5);
+  text-shadow: 0 1px 2px rgba(138, 90, 110, .4);
+}
+
+#cuenta { display: flex; gap: 10px; justify-content: center; }
+
+#cuenta div {
+  background: linear-gradient(180deg, var(--blanco), var(--rosa-2));
+  border-radius: 16px;
+  padding: 10px 12px;
+  min-width: 60px;
+}
+
+#cuenta b { display: block; font-size: 26px; color: var(--titulo); }
+
+/* ---------- IMÁGENES DE FLORES ---------- */
+body { overflow-x: hidden; }
+
+.portada {
+  position: relative;
+  overflow: hidden;
+  padding-top: 40vw;      /* espacio para las flores de arriba */
+  padding-bottom: 34vw;   /* espacio para la tira de flores de abajo */
+}
+.card { position: relative; }
+
+.deco, .fondo-letras {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+.portada > *:not(.deco),
+.card > *:not(.deco) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Portada: flores colgando desde arriba (imagen volteada) */
+.deco-arriba {
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 554 / 235;
+  object-fit: cover;
+  object-position: bottom;
+  transform: scaleY(-1);
+}
+
+/* Portada: tira de flores pegada abajo */
+.deco-tira {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 740 / 493;
+  object-fit: cover;
+  object-position: bottom;
+}
+
+/* Peonías en las tarjetas, una esquina distinta en cada una */
+.deco-peonia { width: 76px; }
+.p-cuando    { top: -28px;    right: -14px; transform: rotate(12deg); }
+.p-donde     { top: -28px;    left: -14px;  transform: scaleX(-1) rotate(10deg); }
+.p-esperamos { bottom: -26px; right: -14px; transform: rotate(-8deg); }
+
+/* Encabezado con flores detrás de las letras */
+.encabezado { position: relative; padding: 12px 0 4px; }
+.fondo-letras {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: .4;
+}
+.encabezado > *:not(.fondo-letras) { position: relative; z-index: 1; }
+.encabezado h1 { text-shadow: 0 0 8px #fff, 0 0 14px #fff; }
+.encabezado .sub { text-shadow: 0 0 8px #fff; }
+
+/* Flores de colores al final */
+.pie-flores { margin-top: 8px; }
+.pie-flores img { width: 100%; display: block; }

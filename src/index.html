@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¡Mis 3 añitos!</title>
+  <link href="https://maps.app.goo.gl/uhw2oqxws4494ybi8" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- PORTADA -->
+  <section class="portada">
+    <img class="deco deco-arriba" src="img/FloresArriba.png" alt="" aria-hidden="true">
+    <img class="deco deco-tira" src="img/tiraflores.png" alt="" aria-hidden="true">
+
+    <p class="letras" id="l1">¡Mi cumpleaños!</p>
+    <div class="marco" id="marco">
+      <img src="foto.jpg" alt="Cumpleañera" onerror="this.replaceWith('👧')">
+    </div>
+    <p class="letras letras-chicas" id="l2">¡Ya tengo 3 añitos!</p>
+    <a class="btn" href="#datos">🎈 Ver invitación</a>
+  </section>
+
+  <!-- DATOS -->
+  <div class="wrap" id="datos">
+
+    <header class="encabezado">
+      <img class="fondo-letras" src="img/fondoLetras.png" alt="" aria-hidden="true">
+      <h1>¡Estás invitado!</h1>
+      <p class="sub">al cumpleaños número</p>
+      <p class="tres">3</p>
+      <h1>Nombre de la cumpleañera</h1>
+    </header>
+
+    <div class="card">
+      <h2>Faltan</h2>
+      <div id="cuenta">
+        <div><b id="d">0</b>días</div>
+        <div><b id="h">0</b>horas</div>
+        <div><b id="m">0</b>min</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img class="deco deco-peonia p-cuando" src="img/peonia.png" alt="" aria-hidden="true">
+      <h2>¿Cuándo?</h2>
+      <p class="dato">📅 Domingo 17 de Enero de 2027</p>
+      <p class="dato">🕒 4:00 p.m.</p>
+    </div>
+
+    <div class="card">
+  <img class="deco deco-peonia p-donde" src="img/peonia.png" alt="" aria-hidden="true">
+  <h2>¿Dónde?</h2>
+  <p class="dato">🌷 <b>Quinta San Nicolás</b></p>
+  <a class="btn" href="https://maps.app.goo.gl/uhw2oqxws4494ybi8" target="_blank" rel="noopener">📍 Ver ubicación en el mapa</a>
+</div>
+
+    <div class="card">
+      <img class="deco deco-peonia p-esperamos" src="img/peonia.png" alt="" aria-hidden="true">
+      <h2>¡Te esperamos!</h2>
+      <p class="dato">Ven a jugar, comer pastel y disfrutar entre flores.</p>
+      <a class="btn" id="wa" target="_blank" rel="noopener" href="#">💐 Confirmar asistencia</a>
+    </div>
+  </div>
+
+  <!-- FLORES DE COLORES AL FINAL -->
+  <footer class="pie-flores">
+    <img src="img/FloresColores.png" alt="" aria-hidden="true">
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
